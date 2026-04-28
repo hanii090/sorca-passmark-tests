@@ -1,0 +1,48 @@
+{
+  "name": "sorca-passmark-tests",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AI-powered E2E regression suite for Sorca (sorca.life) — built with Passmark for the Bug0 #BreakingAppsHackathon. Plain-English tests with multi-model consensus assertions against a production AI mental-health companion.",
+  "scripts": {
+    "test": "playwright test --project chromium",
+    "test:headed": "playwright test --project chromium --headed",
+    "test:ui": "playwright test --ui",
+    "test:debug": "PASSMARK_LOG_LEVEL=debug playwright test --project chromium --headed",
+    "test:smoke": "playwright test tests/smoke.spec.ts --project chromium",
+    "test:referral": "playwright test tests/self-referral.spec.ts --project chromium",
+    "test:therapist-search": "playwright test tests/find-therapist.spec.ts --project chromium",
+    "test:b2b": "playwright test tests/therapist-portal.spec.ts --project chromium",
+    "test:marketing": "playwright test tests/marketing-content.spec.ts --project chromium",
+    "test:safety": "playwright test tests/crisis-safety.spec.ts --project chromium",
+    "test:compliance": "playwright test tests/compliance.spec.ts --project chromium",
+    "test:chaos": "playwright test tests/chaos-edge-cases.spec.ts --project chromium",
+    "report": "playwright show-report",
+    "lint": "tsc --noEmit",
+    "playwright:install": "playwright install --with-deps chromium"
+  },
+  "keywords": [
+    "passmark",
+    "playwright",
+    "e2e",
+    "ai-testing",
+    "regression-testing",
+    "sorca",
+    "mental-health",
+    "BreakingAppsHackathon",
+    "bug0"
+  ],
+  "author": "Hanii (https://sorca.life)",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.59.0",
+    "@types/node": "^22.0.0",
+    "typescript": "^5.6.0"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "passmark": "latest"
+  }
+}
