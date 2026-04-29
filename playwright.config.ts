@@ -8,23 +8,19 @@ dotenv.config({ path: path.resolve(__dirname, ".env") });
 
 // Wire Passmark to the OpenRouter gateway (per hackathon instructions).
 // All AI calls (step execution + consensus assertions) route through this single key.
+// Multi-model consensus: Claude (primary) + Gemini Flash (secondary) cross-check
+// every assertion; Gemini Pro arbitrates disagreements.
 configure({
   ai: {
     gateway: "openrouter",
+    models: {
+      stepExecution: "google/gemini-3.1-flash-lite-preview-20260303",
+      assertionPrimary: "~anthropic/claude-haiku-latest",
+      assertionSecondary: "google/gemini-3.1-flash-lite-preview-20260303",
+      assertionArbiter: "google/gemini-3.1-pro-preview-20260219",
+      utility: "google/gemini-3.1-flash-lite-preview-20260303",
+    },
   },
-  // Optional: override per-task models. Defaults are good for hackathon —
-  // gemini-3-flash for step execution, claude-4.5-haiku for assertions.
-  // Uncomment to tune:
-  // ai: {
-  //   gateway: "openrouter",
-  //   models: {
-  //     stepExecution: "google/gemini-3-flash",
-  //     assertionPrimary: "anthropic/claude-4.5-haiku",
-  //     assertionSecondary: "google/gemini-3-flash",
-  //     assertionArbiter: "google/gemini-3.1-pro-preview",
-  //     utility: "google/gemini-2.5-flash",
-  //   },
-  // },
 });
 
 export default defineConfig({

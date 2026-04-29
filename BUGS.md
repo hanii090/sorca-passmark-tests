@@ -62,15 +62,16 @@ Shout 85258, NHS 111, 999 for emergencies) to the footer or a dedicated
 **Caught by**: tests/self-referral.spec.ts → "Step 1 blocks progression when the postcode field has invalid UK format"
 **Type**: broken flow — missing client-side validation feedback
 
-**What**: When a user enters an obviously invalid UK postcode (e.g.
-"NOTAPOSTCODE") in the `/refer` form's postcode field, the "Continue" button
-becomes disabled — but no validation error message is displayed to explain
-*why* the form cannot proceed. The user is left guessing which field is
-invalid. Interestingly, the AI navigated past Step 1 to Step 2 (GP Details)
-on some attempts, suggesting the postcode field on Step 1 may not validate
-the format at all, only the GP practice postcode on Step 2 does. This means
-an invalid residential postcode could potentially be submitted through
-the form.
+**What**: The postcode field on `/refer` Step 1 has inconsistent validation
+behaviour. On some test runs, an invalid postcode (e.g. "NOTAPOSTCODE")
+disables the "Continue" button without showing an inline error — the user
+is left guessing which field is wrong. On other runs, the form advanced
+past Step 1 with the same invalid input, suggesting the residential
+postcode field may not validate format at all and only the GP-practice
+postcode on Step 2 does. Either behaviour is a UX failure on its own; the
+inconsistency *between* them — silent block vs silent pass — is itself
+the bug, and means an invalid residential postcode could potentially be
+submitted through the form.
 
 **Why Passmark caught it**: The semantic assertion checked for a *visible
 validation error specific to the postcode field*, not just whether the
@@ -89,7 +90,7 @@ SW1A 1AA)". Not yet shipped.
 ### [BUG-003] Footer claims data stored in "Supabase EU" but codebase uses Firebase/Firestore
 
 **Severity**: medium
-**Caught by**: tests/compliance.spec.ts → "Site footer on every page states EU data residency, GDPR compliance, and ZDR" (passed — the copy is present, but the claim may be inaccurate)
+**Caught by**: RECON inspection of `package.json` vs sorca.life footer copy; confirmed by tests/compliance.spec.ts → "Site footer on every page states EU data residency, GDPR compliance, and ZDR" (test passed — copy is present, but the claim may be inaccurate)
 **Type**: copy regression — documentation drift
 
 **What**: The site footer on every page states: *"All other data is stored
