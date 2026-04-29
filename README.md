@@ -111,16 +111,19 @@ silently pass — copy can change to claim Sorca *is* therapy, the `data-testid`
 and the word "Therapy" both still pass. That's the kind of regression
 Passmark exists for.
 
-## What I learned (TL;DR — full writeup in the [Hashnode article](#))
+## What I learned (TL;DR — full writeup on [Hashnode](#))
 
-1. **Multi-model consensus matters more than I expected.** Claude flagged
-   one assertion as failing where Gemini passed it; the arbiter resolved it
-   correctly. A single-model assertion would have shipped a broken claim.
-2. **Caching changes the economics.** First full run cost ~$0.40 in OpenRouter
-   credits. Re-run after a UI tweak: ~$0.02. CI viability solved.
-3. **Semantic assertions catch positioning drift.** Two real bugs found
-   were not "broken" in any selector sense — they were copy regressions
-   that contradicted Sorca's clinical positioning. See [BUGS.md](./BUGS.md).
+1. **Semantic assertions catch what selectors can't.** The highest-severity
+   bug — no crisis resources listed on any public page despite promising to
+   "signpost" — would pass any `toContain("signpost")` check. Passmark's
+   multi-model consensus flagged it because it checks meaning, not markup.
+2. **48 tests, 34.5 minutes uncached.** First full run with no Redis cache.
+   Each AI step takes ~30s. With Redis enabled, re-runs replay cached
+   Playwright actions in milliseconds. CI viability depends on caching.
+3. **Three real bugs found** across crisis signposting (missing Samaritans /
+   NHS 111 / 999 contacts), form validation (invalid postcodes accepted
+   silently), and docs drift (footer says Supabase, codebase uses Firebase).
+   See [BUGS.md](./BUGS.md).
 
 ## Limitations / honest disclosures
 

@@ -25,7 +25,11 @@ Thumbs.db
 .idea/
 *.swp
 *.swo
-.agentbrief.md
+agentbrief.md
+
+# Article drafts (published separately)
+article/
+
 # Logs
 *.log
 npm-debug.log*
